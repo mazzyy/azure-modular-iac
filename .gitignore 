@@ -1,0 +1,12 @@
+# Local terraform directories and plugins
+.terraform/
+
+# Terraform state files (even though you use remote state, this stops accidental local state leaks)
+*.tfstate
+*.tfstate.*
+
+# Crash logs
+crash.log
+
+# Optional: Ignore tfvars if you ever put secrets in them (though your current ones are safe)
+# *.tfvars
