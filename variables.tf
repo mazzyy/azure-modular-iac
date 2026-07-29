@@ -1,9 +1,22 @@
-variable "location" {
-  description = "The Azure region to deploy into"
-  default     = "eastus"
+variable "env" {
+  type = string
 }
 
-variable "prefix" {
-  description = "Prefix for resource names"
-  default     = "azpractice"
+variable "location" {
+  type    = string
+  default = "eastus"
+}
+
+variable "node_count" {
+  type    = number
+  default = 1
+}
+
+variable "node_size" {
+  type    = string
+  default = "Standard_D2as_v7"
+}
+
+variable "acr_name" {
+  type = string
 }

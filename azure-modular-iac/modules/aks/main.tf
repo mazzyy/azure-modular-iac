@@ -1,14 +1,32 @@
-resource "azurerm_virtual_network" "vnet" {
-  name                = "${var.prefix}-vnet"
+resource "azurerm_kubernetes_cluster" "aks" {
+  name                = "${var.prefix}-aks"
   location            = var.location
   resource_group_name = var.rg_name
-  address_space       = ["10.10.0.0/16"]
+  dns_prefix          = "${var.prefix}-k8s"
+  sku_tier            = "Free"
   tags                = var.tags
+
+  default_node_pool {
+    name           = "default"
+    node_count     = var.node_count
+    vm_size        = var.node_size
+    vnet_subnet_id = var.subnet_id
+  }
+
+  identity {
+    type = "SystemAssigned"
+  }
+
+  network_profile {
+    network_plugin = "azure"
+    service_cidr   = "10.20.0.0/16"
+    dns_service_ip = "10.20.0.10"
+  }
 }
 
-resource "azurerm_subnet" "aks" {
-  name                 = "${var.prefix}-aks-subnet"
-  resource_group_name  = var.rg_name
-  virtual_network_name = azurerm_virtual_network.vnet.name
-  address_prefixes     = ["10.10.1.0/24"]
+resource "azurerm_role_assignment" "aks_acr_pull" {
+  principal_id                     = azurerm_kubernetes_cluster.aks.kubelet_identity[0].object_id
+  role_definition_name             = "AcrPull"
+  scope                            = var.acr_id
+  skip_service_principal_aad_check = true
 }

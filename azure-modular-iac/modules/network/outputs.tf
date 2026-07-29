@@ -1,4 +1,4 @@
-output "subnet_id" {
-  value       = azurerm_subnet.aks_subnet.id
-  description = "The ID of the Subnet (needed by the AKS module)"
+output "aks_subnet_id" {
+  value       = azurerm_subnet.aks.id
+  description = "Subnet ID for the AKS node pool"
 }
